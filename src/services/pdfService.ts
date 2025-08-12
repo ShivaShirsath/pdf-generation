@@ -1,4 +1,17 @@
 import fs from 'fs';
+import { createRequire } from 'module';
+
+// Use CommonJS require to avoid ESM initialization issues
+const require = createRequire(import.meta.url);
+
+function getPdfParse() {
+  try {
+    return require('pdf-parse');
+  } catch (error) {
+    console.error('Failed to load pdf-parse module:', error);
+    throw new Error('PDF processing library unavailable');
+  }
+}
 
 class PDFService {
   /**
@@ -17,7 +30,7 @@ class PDFService {
       const pdfBuffer = fs.readFileSync(filePath);
 
       // Parse PDF and extract text
-      const pdfParse = (await import('pdf-parse')).default;
+      const pdfParse = getPdfParse();
       const data = await pdfParse(pdfBuffer);
 
       if (!data.text || data.text.trim().length === 0) {
@@ -60,7 +73,7 @@ class PDFService {
   }> {
     try {
       const pdfBuffer = fs.readFileSync(filePath);
-      const pdfParse = (await import('pdf-parse')).default;
+      const pdfParse = getPdfParse();
       const data = await pdfParse(pdfBuffer);
 
       return {
