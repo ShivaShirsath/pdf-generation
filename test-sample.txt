@@ -1,0 +1,18 @@
+Contact Information
+
+Name: Dr. John Smith
+Email: john.smith@example.com
+Phone: (555) 123-4567
+Address: 123 Main Street, Anytown, NY 10001
+
+Invoice Details
+
+Invoice #: INV-2024-001
+Date: January 15, 2024
+Amount: $1,250.50
+
+Tax ID: 12-3456789
+SSN: 123-45-6789
+
+This is a sample document for testing the document processing engine.
+The system should detect various fields like emails, phone numbers, addresses, and more. 
